@@ -7,7 +7,7 @@ import { getPool } from './data/wordPools'
 import { PronounSelector } from './components/PronounSelector'
 import { LyricDisplay } from './components/LyricDisplay'
 import { ChordDiagram } from './components/ChordDiagram'
-import { BOSSA_CHORDS, B_CHORDS, A_CHORD_MAP, A2_CHORD_MAP, A3_CHORD_MAP, B_CHORD_MAP } from './data/chords'
+import { BOSSA_CHORDS, B_CHORDS, A1_CHORD_MAP, A2_CHORD_MAP, A3_CHORD_MAP, B_CHORD_MAP } from './data/chords'
 
 // Pick varied words from each slot's pool as defaults (stagger index by slot position)
 function defaultSlots(personBObjective: string): SlotValues {
@@ -52,7 +52,8 @@ export default function App() {
         </p>
       </header>
 
-      <main className="max-w-2xl mx-auto px-6 py-10 space-y-10">
+      {/* max-w targets A4 printable width (≈698px) + px-6 padding (48px) = 746px */}
+      <main className="max-w-[46.625rem] mx-auto px-6 py-10 space-y-10">
 
         {/* Pronoun selectors */}
         <section className="space-y-3">
@@ -89,7 +90,7 @@ export default function App() {
             pronounA={PRONOUNS[personA]}
             pronounB={PRONOUNS[personB]}
             onChange={handleSlotChange}
-            aChordMap={A_CHORD_MAP}
+            a1ChordMap={A1_CHORD_MAP}
             a2ChordMap={A2_CHORD_MAP}
             a3ChordMap={A3_CHORD_MAP}
             bChordMap={B_CHORD_MAP}

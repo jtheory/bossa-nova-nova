@@ -32,18 +32,6 @@ export const SLOTS: Slot[] = [
     rhymeRole: null,
   },
   {
-    id: 'A-L1-adj3',
-    section: 'A',
-    line: 1,
-    position: 3,
-    type: 'ADJ',
-    syllablesMin: 1,
-    syllablesMax: 2,
-    stressPosition: 'any',
-    rhymeGroup: null,
-    rhymeRole: null,
-  },
-  {
     id: 'A-L1-phrase',
     section: 'A',
     line: 1,

@@ -139,66 +139,68 @@ const Ab7: ChordVoicing = {
 export const BOSSA_CHORDS: ChordVoicing[] = [Db69Ab, Eb9Bb, Ebm9Bb, Ab13sus4, Ab13, D9A, D69A, Db69Ab_full]
 export const B_CHORDS: ChordVoicing[] = [A6, G7, Dm7, Bb7, Ebm7, B7, Fm7, Ab7]
 
-// ── Chord map ─────────────────────────────────────────────────────────────
-// Keys: "A-L1", "A-L2", "A-L3", "B-L1" … etc.
-// The A section pattern is identical for A1, A2, A3 — applied at render time.
-// B section: TBD (placeholders).
+// ── Chord maps ────────────────────────────────────────────────────────────
+// Each A section has its own fully explicit chord map.
 
-// L1/L2 for A1 and A3 — chord on first adj, chord on person-A noun
-const A_L1: ChordMap['A-L1'] = [
-  { anchor: { type: 'slot', slotId: 'A-L1-adj1' }, chord: Db69Ab },
-]
-const A_L2: ChordMap['A-L2'] = [
-  { anchor: { type: 'slot', slotId: 'A-L2-noun' }, chord: Eb9Bb },
-]
+// A1: "[adj] and [adj] and [phrase] / The [noun] from [place] goes [verb]
+//      And when [A-nom] passes, each one [A-nom] passes goes, [excl]"
+export const A1_CHORD_MAP: ChordMap = {
+  'A-L1': [
+    { anchor: { type: 'slot', slotId: 'A-L1-adj1' }, chord: Db69Ab },
+  ],
+  'A-L2': [
+    { anchor: { type: 'slot', slotId: 'A-L2-noun' }, chord: Eb9Bb },
+  ],
+  'A-L3': [
+    { anchor: { type: 'fixed', text: 'when' },         chord: Ebm9Bb },
+    { anchor: { type: 'fixed', text: 'one' },          chord: D9A },
+    { anchor: { type: 'slot',  slotId: 'A-L3-excl' }, chord: Db69Ab },
+    { anchor: { type: 'interlude' },                    chord: D69A },
+  ],
+}
 
-// L1/L2 for A2 — same chord positions, different slot IDs
-const A2_L1: ChordMap['A-L1'] = [
-  { anchor: { type: 'fixed', text: 'When' }, chord: Db69Ab },
-]
-const A2_L2: ChordMap['A-L2'] = [
-  { anchor: { type: 'slot', slotId: 'A2-L2-verb1' }, chord: Eb9Bb },
-]
+// A2: "When [A-nom] [verb], [A-nom]'s like a [dance] / That [verb] so [adj] and [verb] so [adv]
+//      That when [A-nom] passes, each one [A-nom] passes goes, [excl]"
+export const A2_CHORD_MAP: ChordMap = {
+  'A-L1': [
+    { anchor: { type: 'fixed', text: 'When' }, chord: Db69Ab },
+  ],
+  'A-L2': [
+    { anchor: { type: 'slot', slotId: 'A2-L2-verb1' }, chord: Eb9Bb },
+  ],
+  'A-L3': [
+    { anchor: { type: 'fixed', text: 'when' },         chord: Ab13sus4 },
+    { anchor: { type: 'fixed', text: 'one' },          chord: Ab13 },
+    { anchor: { type: 'slot',  slotId: 'A-L3-excl' }, chord: Db69Ab },
+    { anchor: { type: 'interlude' },                    chord: D69A },
+  ],
+}
 
-// L3 variant used by A1 and A3
-const A_L3_default: ChordMap['A-L3'] = [
-  { anchor: { type: 'fixed', text: 'when' },         chord: Ebm9Bb },
-  { anchor: { type: 'fixed', text: 'one' },          chord: D9A },
-  { anchor: { type: 'slot',  slotId: 'A-L3-excl' }, chord: Db69Ab },
-  { anchor: { type: 'interlude' },                    chord: D69A },
-]
-
-// L3 variant used only by A2 ("he smiles" lyric, A♭¹³ variants)
-const A_L3_A2: ChordMap['A-L3'] = [
-  { anchor: { type: 'fixed', text: 'when' },   chord: Ab13sus4 },
-  { anchor: { type: 'fixed', text: 'smiles' }, chord: Ab13 },
-  { anchor: { type: 'fixed', text: 'see' },    chord: Db69Ab },
-  { anchor: { type: 'interlude' },              chord: D69A },
-]
-
-// L3 variant used only by A3 ("he smiles" lyric, default voicings)
-const A_L3_A3: ChordMap['A-L3'] = [
-  { anchor: { type: 'fixed', text: 'when' },   chord: Ebm9Bb },
-  { anchor: { type: 'fixed', text: 'smiles' }, chord: D9A },
-  { anchor: { type: 'fixed', text: 'see' },    chord: Db69Ab },
-  { anchor: { type: 'interlude' },              chord: D69A },
-]
-
-// A3-L4: "[A-nom] just doesn't see, no [A-nom] just doesn't see, [A-nom] just doesn't see"
-// see(0) → Db69Ab + interlude(0) D69A
-// see(1) → Db69Ab + interlude(1) D69A
-// see(2) → Db69Ab_full (final resolution, no interlude)
-const A3_L4: ChordMap['A-L4'] = [
-  { anchor: { type: 'fixed',     text: 'see', index: 0 }, chord: Db69Ab },
-  { anchor: { type: 'interlude', index: 0 },               chord: D69A },
-  { anchor: { type: 'fixed',     text: 'see', index: 1 }, chord: Db69Ab },
-  { anchor: { type: 'interlude', index: 1 },               chord: D69A },
-  { anchor: { type: 'fixed',     text: 'see', index: 2 }, chord: Db69Ab_full },
-]
-
-export const A_CHORD_MAP: ChordMap  = { 'A-L1': A_L1,  'A-L2': A_L2,  'A-L3': A_L3_default }
-export const A2_CHORD_MAP: ChordMap = { 'A-L1': A2_L1, 'A-L2': A2_L2, 'A-L3': A_L3_A2 }
-export const A3_CHORD_MAP: ChordMap = { 'A-L1': A_L1,  'A-L2': A_L2,  'A-L3': A_L3_A3, 'A-L4': A3_L4 }
+// A3: "[adj] and [adj] and [phrase] / The [noun] from [place] goes [verb]
+//      And when [A-nom] passes, [B-nom] smiles, but [A-nom] doesn't see
+//      [A-nom] just doesn't see, no [A-nom] just doesn't see, [A-nom] just doesn't see"
+export const A3_CHORD_MAP: ChordMap = {
+  'A-L1': [
+    { anchor: { type: 'slot', slotId: 'A-L1-adj1' }, chord: Db69Ab },
+  ],
+  'A-L2': [
+    { anchor: { type: 'slot', slotId: 'A-L2-noun' }, chord: Eb9Bb },
+  ],
+  'A-L3': [
+    { anchor: { type: 'fixed', text: 'when' },   chord: Ebm9Bb },
+    { anchor: { type: 'fixed', text: 'smiles' }, chord: D9A },
+    { anchor: { type: 'fixed', text: 'see' },    chord: Db69Ab },
+    { anchor: { type: 'interlude' },              chord: D69A },
+  ],
+  // see(0) → Db69Ab + interlude D69A, see(1) → Db69Ab + interlude D69A, see(2) → Db69Ab_full
+  'A-L4': [
+    { anchor: { type: 'fixed',     text: 'see', index: 0 }, chord: Db69Ab },
+    { anchor: { type: 'interlude', index: 0 },               chord: D69A },
+    { anchor: { type: 'fixed',     text: 'see', index: 1 }, chord: Db69Ab },
+    { anchor: { type: 'interlude', index: 1 },               chord: D69A },
+    { anchor: { type: 'interlude', index: 2 },               chord: Db69Ab_full },
+  ],
+}
 
 export const B_CHORD_MAP: ChordMap = {
   // "Oh, but he watches so sadly"
@@ -221,9 +223,9 @@ export const B_CHORD_MAP: ChordMap = {
     { anchor: { type: 'fixed', text: 'day' },                   chord: Fm7 },
     { anchor: { type: 'slot',  slotId: 'B-L4-destination' },   chord: Bb7 },
   ],
-  // "[A-nom] looks straight ahead, not at [A-nom]"
+  // "[A-nom] looks straight ahead, not at [B-nom]"
   'B-L5': [
     { anchor: { type: 'fixed',         text: 'looks' },         chord: Ab7 },
-    { anchor: { type: 'pronoun-A-nom' },                         chord: Ebm7 },
+    { anchor: { type: 'pronoun-B-nom' },                         chord: Ebm7 },
   ],
 }
