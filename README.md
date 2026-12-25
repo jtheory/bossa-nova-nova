@@ -21,15 +21,26 @@ User describes two people:
 The app generates new lyrics following an AABA structure and bossa nova meter,
 with a printable chord chart for guitar. Users can save, rate, and publish to a public gallery.
 
+## Status
+Working, with no backend: cast the two people, change or type any word, shuffle,
+print a one-page chord sheet, or copy a link. The song is stored in the link itself.
+Not built: accounts, saving to a server, ratings, public gallery.
+
+```sh
+bun install
+bun run dev    # http://localhost:5173
+bun test
+```
+
 ## Modes
 1. **Mad libs (default)** — multiple choice dropdowns per slot, curated word pools
 2. **Free entry** — type your own words per slot, validated against stress/syllable constraints
 
 ## Stack
 - Frontend: React + TypeScript + Vite (Bun)
-- Backend: Supabase (Postgres + Auth + Edge Functions)
-- Auth: Supabase Auth + Google OAuth
-- PDF: TBD — deferred
+- Backend: none yet; Supabase (Postgres + Auth + Edge Functions) planned
+- Auth: planned, Supabase Auth + Google OAuth
+- PDF: the browser's print dialog
 - Claude API: Deferred — future enhancement
 
 ## Project files

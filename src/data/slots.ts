@@ -1,8 +1,8 @@
 import type { Slot } from '../types/schema'
 
 // All slots across the AABA structure, keyed by id.
-// A section slots (A1/A2/A3 share the same slot definitions — variations
-// are handled at render time, not in the schema).
+// A1 and A3 share slots, so changing a word in one changes both. A2 has its
+// own slots for lines 1–2.
 // Line numbers are within each section.
 
 export const SLOTS: Slot[] = [
@@ -37,8 +37,8 @@ export const SLOTS: Slot[] = [
     line: 1,
     position: 4,
     type: 'ADJ-PHRASE',
-    syllablesMin: 1,
-    syllablesMax: 3,
+    syllablesMin: 3,
+    syllablesMax: 4,
     stressPosition: 'first',
     rhymeGroup: null,
     rhymeRole: null,
@@ -98,7 +98,81 @@ export const SLOTS: Slot[] = [
     stressPosition: 'any',
     rhymeGroup: null,
     rhymeRole: null,
-    notes: 'Used in A1 ending only; A2/A3 use fixed pronoun text',
+    notes: 'Shared by the A1 and A2 endings; A3 uses fixed pronoun text',
+  },
+
+  // ── A2 lines 1–2 ──────────────────────────────────────────────────────
+  {
+    id: 'A2-L1-verb',
+    section: 'A',
+    line: 1,
+    position: 1,
+    type: 'VERB:motion-simple',
+    syllablesMin: 1,
+    syllablesMax: 1,
+    stressPosition: 'any',
+    rhymeGroup: null,
+    rhymeRole: null,
+  },
+  {
+    id: 'A2-L1-dance',
+    section: 'A',
+    line: 1,
+    position: 2,
+    type: 'NOUN:dance',
+    syllablesMin: 1,
+    syllablesMax: 3,
+    stressPosition: 'any',
+    rhymeGroup: null,
+    rhymeRole: null,
+  },
+  {
+    id: 'A2-L2-verb1',
+    section: 'A',
+    line: 2,
+    position: 1,
+    type: 'VERB:swing',
+    syllablesMin: 1,
+    syllablesMax: 1,
+    stressPosition: 'any',
+    rhymeGroup: null,
+    rhymeRole: null,
+  },
+  {
+    id: 'A2-L2-adj',
+    section: 'A',
+    line: 2,
+    position: 2,
+    type: 'ADJ:cool-type',
+    syllablesMin: 1,
+    syllablesMax: 1,
+    stressPosition: 'any',
+    rhymeGroup: null,
+    rhymeRole: null,
+  },
+  {
+    id: 'A2-L2-verb2',
+    section: 'A',
+    line: 2,
+    position: 3,
+    type: 'VERB:sway',
+    syllablesMin: 1,
+    syllablesMax: 1,
+    stressPosition: 'any',
+    rhymeGroup: null,
+    rhymeRole: null,
+  },
+  {
+    id: 'A2-L2-adv',
+    section: 'A',
+    line: 2,
+    position: 4,
+    type: 'ADV:gently-type',
+    syllablesMin: 2,
+    syllablesMax: 3,
+    stressPosition: 'first',
+    rhymeGroup: null,
+    rhymeRole: null,
   },
 
   // ── B section, line 1 ─────────────────────────────────────────────────

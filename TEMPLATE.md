@@ -32,7 +32,7 @@ _Oh, but_ {PRON-B-nom} _watches so_ [ADV:sadly-type]         ← rhyme anchor: a
 _How can_ {PRON-B-nom} _tell_ {PRON-A-obj} {PRON-B-nom} _loves_ {PRON-A-obj}
 _Yes,_ {PRON-B-nom} _would give_ {PRON-B-poss} _heart_ [ADV:willingly-type]   ← must rhyme: alpha
 _But each day, when_ {PRON-A-nom} _walks to the_ [NOUN:destination]            ← rhyme pool keyed to PRON-B
-{PRON-A-nom} _looks straight ahead, not at_ {PRON-B-obj}                      ← must rhyme with destination
+{PRON-A-nom} _looks straight ahead, not at_ {PRON-B-nom}                      ← must rhyme with destination
 ```
 
 ---
@@ -42,15 +42,15 @@ _But each day, when_ {PRON-A-nom} _walks to the_ [NOUN:destination]            �
 | Group | Slots | Notes |
 |-------|-------|-------|
 | alpha | B-line1 ADV, B-line3 ADV | e.g. sadly/gladly — constrained slot filled after anchor |
-| beta  | B-line4 NOUN, B-line5 PRON-B-obj | destination must rhyme with Person B's objective pronoun |
+| beta  | B-line4 NOUN, B-line5 PRON-B-nom | destination must rhyme with Person B's nominative pronoun |
 
 ## Destination pools (keyed to Person B pronoun)
 
 | Pronoun | Rhyme sound | Example destinations |
 |---------|-------------|----------------------|
-| him | -ee | sea, quay, levee |
-| her | -ee | sea, quay, levee |
-| them | -ay | bay, café, Broadway, Mahé |
+| he | -ee | sea, quay, levee |
+| she | -ee | sea, quay, levee |
+| they | -ay | bay, café, ballet |
 
 ---
 

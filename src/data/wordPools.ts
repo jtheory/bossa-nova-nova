@@ -4,6 +4,7 @@ export interface Word {
   word: string
   syllables: number
   stressPosition: 'first' | 'last' | 'any'
+  rhyme?: string // words rhyme when this matches (rhyme group alpha only)
 }
 
 export type WordPool = Record<SlotType, Word[]>
@@ -43,18 +44,18 @@ const ADJ: Word[] = [
 // ── ADJ-PHRASE ────────────────────────────────────────────────────────────
 // Short phrases for line 1, slot 4; stress on first beat
 const ADJ_PHRASE: Word[] = [
-  { word: 'always laughing',  syllables: 3, stressPosition: 'first' },
-  { word: 'always glowing',   syllables: 3, stressPosition: 'first' },
-  { word: 'never hurried',    syllables: 3, stressPosition: 'first' },
-  { word: 'kind of dreamy',   syllables: 3, stressPosition: 'first' },
+  { word: 'always laughing',  syllables: 4, stressPosition: 'first' },
+  { word: 'always glowing',   syllables: 4, stressPosition: 'first' },
+  { word: 'never hurried',    syllables: 4, stressPosition: 'first' },
+  { word: 'kind of dreamy',   syllables: 4, stressPosition: 'first' },
   { word: 'lost in thought',  syllables: 3, stressPosition: 'first' },
   { word: 'full of fire',     syllables: 3, stressPosition: 'first' },
-  { word: 'soft and easy',    syllables: 3, stressPosition: 'first' },
+  { word: 'soft and easy',    syllables: 4, stressPosition: 'first' },
   { word: 'bright with joy',  syllables: 3, stressPosition: 'first' },
   { word: 'hard to read',     syllables: 3, stressPosition: 'first' },
   { word: 'made of light',    syllables: 3, stressPosition: 'first' },
-  { word: 'walking tall',     syllables: 2, stressPosition: 'first' },
-  { word: 'kind of bold',     syllables: 2, stressPosition: 'first' },
+  { word: 'walking tall',     syllables: 3, stressPosition: 'first' },
+  { word: 'kind of bold',     syllables: 3, stressPosition: 'first' },
 ]
 
 // ── NOUN:person-A ─────────────────────────────────────────────────────────
@@ -82,14 +83,14 @@ const PLACE: Word[] = [
   { word: 'Monterey',      syllables: 3, stressPosition: 'last' },
   { word: 'Waikiki',       syllables: 3, stressPosition: 'last' },
   { word: 'Kamuela',       syllables: 4, stressPosition: 'any' },
-  { word: 'Hanalei',       syllables: 4, stressPosition: 'any' },
+  { word: 'Hanalei',       syllables: 3, stressPosition: 'any' },
   { word: 'Palo Alto',     syllables: 4, stressPosition: 'any' },
   { word: 'Santa Monica',  syllables: 5, stressPosition: 'any' },
   { word: 'Savannah',      syllables: 3, stressPosition: 'any' },
   { word: 'Catalina',      syllables: 4, stressPosition: 'any' },
   { word: 'Capistrano',    syllables: 4, stressPosition: 'any' },
   { word: 'Portofino',     syllables: 4, stressPosition: 'any' },
-  { word: 'Cinque Terre',  syllables: 3, stressPosition: 'any' },
+  { word: 'Cinque Terre',  syllables: 4, stressPosition: 'any' },
   { word: 'Amalfi',        syllables: 3, stressPosition: 'first' },
 ]
 
@@ -125,52 +126,50 @@ const EXCL_APPRECIATION: Word[] = [
 // Adverbs for B-line1 — rhyme GROUP alpha ANCHOR
 // Stress on first syllable; -ly words ending in a soft sound
 const ADV_SADLY: Word[] = [
-  { word: 'sadly',      syllables: 2, stressPosition: 'first' },
-  { word: 'wistfully',  syllables: 3, stressPosition: 'first' },
-  { word: 'quietly',    syllables: 3, stressPosition: 'first' },
-  { word: 'longingly',  syllables: 3, stressPosition: 'first' },
-  { word: 'tenderly',   syllables: 3, stressPosition: 'first' },
-  { word: 'helplessly', syllables: 3, stressPosition: 'first' },
-  { word: 'hopelessly', syllables: 3, stressPosition: 'first' },
-  { word: 'hungrily',   syllables: 3, stressPosition: 'first' },
+  { word: 'sadly',      syllables: 2, stressPosition: 'first', rhyme: 'adly' },
+  { word: 'wistfully',  syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'quietly',    syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'longingly',  syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'tenderly',   syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'helplessly', syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'hopelessly', syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'hungrily',   syllables: 3, stressPosition: 'first', rhyme: 'ly' },
 ]
 
 // ── ADV:willingly-type ────────────────────────────────────────────────────
 // Adverbs for B-line3 — rhyme GROUP alpha CONSTRAINED (must rhyme with anchor)
-// Pairs are listed as comments. Constrained slot must be filtered at generation time.
+// Pairs are listed as comments. Filtered by `rhyme` in lib/song.ts.
 const ADV_WILLINGLY: Word[] = [
   // pairs with 'sadly'
-  { word: 'gladly',   syllables: 2, stressPosition: 'first' },
-  { word: 'badly',    syllables: 2, stressPosition: 'first' },
-  { word: 'madly',    syllables: 2, stressPosition: 'first' },
+  { word: 'gladly',   syllables: 2, stressPosition: 'first', rhyme: 'adly' },
+  { word: 'badly',    syllables: 2, stressPosition: 'first', rhyme: 'adly' },
+  { word: 'madly',    syllables: 2, stressPosition: 'first', rhyme: 'adly' },
   // pairs with 'wistfully' / 'longingly' etc.
-  { word: 'willingly',syllables: 3, stressPosition: 'first' },
-  { word: 'lovingly', syllables: 3, stressPosition: 'first' },
-  { word: 'instantly',syllables: 3, stressPosition: 'first' },
-  { word: 'openly',   syllables: 3, stressPosition: 'first' },
-  { word: 'eagerly',  syllables: 3, stressPosition: 'first' },
-  { word: 'freely',   syllables: 2, stressPosition: 'first' },
-  { word: 'fully',    syllables: 2, stressPosition: 'first' },
-  { word: 'truly',    syllables: 2, stressPosition: 'first' },
+  { word: 'willingly',syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'lovingly', syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'instantly',syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'openly',   syllables: 3, stressPosition: 'first', rhyme: 'ly' },
+  { word: 'eagerly',  syllables: 3, stressPosition: 'first', rhyme: 'ly' },
 ]
 
 // ── NOUN:destination ──────────────────────────────────────────────────────
 // Keyed by rhyme sound (beta group anchor).
-// 'him' and 'her' → -ee sound; 'them' → -ay sound
+// The bridge ends on Person B's nominative: he/she → -ee, they → -ay
+// The lyric supplies "to the", so entries must work after an article.
 export const DESTINATION_POOLS: Record<'-ee' | '-ay', Word[]> = {
   '-ee': [
     { word: 'sea',     syllables: 1, stressPosition: 'any' },
     { word: 'quay',    syllables: 1, stressPosition: 'any' },
     { word: 'levee',   syllables: 2, stressPosition: 'first' },
-    { word: 'the sea', syllables: 2, stressPosition: 'last' },
+    { word: 'marquee', syllables: 2, stressPosition: 'last' },
+    { word: 'jubilee', syllables: 3, stressPosition: 'last' },
   ],
   '-ay': [
-    { word: 'bay',      syllables: 1, stressPosition: 'any' },
-    { word: 'café',     syllables: 2, stressPosition: 'last' },
-    { word: 'Broadway', syllables: 2, stressPosition: 'first' },
-    { word: 'Mahé',     syllables: 2, stressPosition: 'last' },
-    { word: 'the bay',  syllables: 2, stressPosition: 'last' },
-    { word: 'the way',  syllables: 2, stressPosition: 'last' },
+    { word: 'bay',     syllables: 1, stressPosition: 'any' },
+    { word: 'café',    syllables: 2, stressPosition: 'last' },
+    { word: 'ballet',  syllables: 2, stressPosition: 'last' },
+    { word: 'subway',  syllables: 2, stressPosition: 'first' },
+    { word: 'cabaret', syllables: 3, stressPosition: 'last' },
   ],
 }
 

@@ -19,7 +19,7 @@ interface ChordDiagramProps {
 }
 
 export function ChordDiagram({ voicing, width = 160 }: ChordDiagramProps) {
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     if (!ref.current) return
@@ -83,5 +83,5 @@ export function ChordDiagram({ voicing, width = 160 }: ChordDiagramProps) {
     }
   }, [voicing, width])
 
-  return <div ref={ref} className="inline-block" />
+  return <span ref={ref} className="inline-block" role="img" aria-label={voicing.name} />
 }

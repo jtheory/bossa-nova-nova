@@ -1,103 +1,181 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { PronounLabel } from './types/schema'
-import { PRONOUNS, DESTINATION_RHYME_SOUND } from './types/schema'
-import type { SlotValues } from './types/generation'
-import { SLOTS } from './data/slots'
-import { getPool } from './data/wordPools'
-import { PronounSelector } from './components/PronounSelector'
-import { LyricDisplay } from './components/LyricDisplay'
+import { PRONOUNS } from './types/schema'
+import {
+  DEFAULT_SONG, MAX_DEDICATION, decodeSong, encodeSong, setPeople, setWord, shuffle, songTitle,
+} from './lib/song'
+import type { Song } from './lib/song'
+import { Choice } from './components/Choice'
 import { ChordDiagram } from './components/ChordDiagram'
+import type { ChordView } from './components/ChordedToken'
+import { LyricDisplay } from './components/LyricDisplay'
+import { Wave } from './components/Wave'
+import { WordPicker } from './components/WordPicker'
 import { BOSSA_CHORDS, B_CHORDS, A1_CHORD_MAP, A2_CHORD_MAP, A3_CHORD_MAP, B_CHORD_MAP } from './data/chords'
 
-// Pick varied words from each slot's pool as defaults (stagger index by slot position)
-function defaultSlots(personBObjective: string): SlotValues {
-  const rhymeSound = DESTINATION_RHYME_SOUND[personBObjective] as '-ee' | '-ay' | undefined
-  const vals: SlotValues = {}
-  for (let i = 0; i < SLOTS.length; i++) {
-    const slot = SLOTS[i]!
-    const pool = getPool(slot.type, slot.id === 'B-L4-destination' ? rhymeSound : undefined)
-    if (pool.length > 0) vals[slot.id] = pool[i % pool.length]!.word
-  }
-  return vals
+const PEOPLE: { value: PronounLabel; label: string }[] = [
+  { value: 'she', label: 'She' },
+  { value: 'he', label: 'He' },
+  { value: 'they', label: 'They' },
+]
+const CHORD_VIEWS: { value: ChordView; label: string }[] = [
+  { value: 'names', label: 'Names' },
+  { value: 'shapes', label: 'Shapes' },
+  { value: 'off', label: 'Off' },
+]
+
+// Links made with "Copy link" open as a finished song; the maker's own address
+// bar and saved copy open for editing.
+const READ_FLAG = 'read=1'
+const STORAGE_KEY = 'bossa-nova-nova:song'
+
+function storage(action: (s: Storage) => string | null | void): string | null {
+  try { return action(localStorage) ?? null } catch { return null } // blocked in some private modes
+}
+
+function load(): { song: Song; reading: boolean } {
+  const linked = decodeSong(location.hash)
+  if (linked) return { song: linked, reading: location.hash.includes(READ_FLAG) }
+  const saved = storage(s => s.getItem(STORAGE_KEY))
+  return { song: (saved && decodeSong(saved)) || DEFAULT_SONG, reading: false }
 }
 
 export default function App() {
-  const [personA, setPersonA] = useState<PronounLabel>('she')
-  const [personB, setPersonB] = useState<PronounLabel>('he')
-  const [slots, setSlots] = useState<SlotValues>(() =>
-    defaultSlots(PRONOUNS['he'].objective)
-  )
+  const [{ song, reading }, setState] = useState(load)
+  const [previous, setPrevious] = useState<Song | null>(null) // before the last shuffle
+  const [chordView, setChordView] = useState<ChordView>('names')
+  const [editing, setEditing] = useState<{ slotId: string; anchor: HTMLElement } | null>(null)
+  const [copied, setCopied] = useState(false)
+  const title = songTitle(song)
 
-  function handleSlotChange(slotId: string, value: string) {
-    setSlots(prev => ({ ...prev, [slotId]: value }))
+  function update(next: Song, undoTo: Song | null = null) {
+    setState({ song: next, reading: false })
+    setPrevious(undoTo)
+    setCopied(false)
+    const encoded = encodeSong(next)
+    history.replaceState(null, '', `#${encoded}`)
+    storage(s => s.setItem(STORAGE_KEY, encoded))
   }
 
-  // When Person B pronoun changes, re-seed the destination slot
-  function handlePersonBChange(p: PronounLabel) {
-    setPersonB(p)
-    const rhymeSound = DESTINATION_RHYME_SOUND[PRONOUNS[p].objective] as '-ee' | '-ay' | undefined
-    const destPool = getPool('NOUN:destination', rhymeSound)
-    if (destPool[0]) {
-      setSlots(prev => ({ ...prev, 'B-L4-destination': destPool[0]!.word }))
+  useEffect(() => { document.title = `${title} (bossa nova nova)` }, [title])
+
+  // Pasting another song's link into the same tab only changes the hash
+  useEffect(() => {
+    const onHash = () => { setState(load()); setEditing(null); setPrevious(null) }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  const closePicker = useCallback(() => setEditing(null), [])
+
+  async function copyLink() {
+    const url = `${location.origin}${location.pathname}#${encodeSong(song)}&${READ_FLAG}`
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
+    } catch {
+      window.prompt('Copy this link to your song:', url)
     }
   }
 
+  const chordChoice = (
+    <Choice label="Chords" value={chordView} options={CHORD_VIEWS} onChange={setChordView} />
+  )
+  const printButton = <button type="button" className="button" onClick={() => window.print()}>Print</button>
+
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
-      {/* Header */}
-      <header className="border-b border-stone-200 bg-white px-6 py-4">
-        <h1 className="text-2xl font-bold tracking-tight">bossa-nova-nova</h1>
-        <p className="text-sm text-stone-500 mt-0.5">
-          A personalized bossa nova, for two people
-        </p>
+    <>
+      <Wave />
+      <header className="controls">
+        {reading ? (
+          <div className="row">
+            {chordChoice}
+            <div className="actions">
+              {printButton}
+              <button type="button" className="button button-main" onClick={() => update(song)}>Make your own version</button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <p className="intro">
+              Write a bossa nova about two people: one walks by, the other can only watch.
+            </p>
+            <div className="row">
+              <Choice label="Who walks by?" value={song.personA} options={PEOPLE}
+                onChange={personA => update(setPeople(song, { personA }))} />
+              <Choice label="Who watches?" value={song.personB} options={PEOPLE}
+                onChange={personB => update(setPeople(song, { personB }))} />
+              {chordChoice}
+            </div>
+            <div className="row">
+              <p className="hint">Tap any red word to change it.</p>
+              <div className="actions">
+                {previous && <button type="button" className="text-button" onClick={() => update(previous)}>Undo shuffle</button>}
+                <button type="button" className="button" onClick={() => { setEditing(null); update(shuffle(song), song) }}>Shuffle words</button>
+                {printButton}
+                <button type="button" className="button button-main" onClick={copyLink}>
+                  <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </header>
 
-      {/* max-w targets A4 printable width (≈698px) + px-6 padding (48px) = 746px */}
-      <main className="max-w-[46.625rem] mx-auto px-6 py-10 space-y-10">
+      <main className="sheet">
+        <h1>{title}</h1>
+        {reading
+          ? song.dedication && <p className="dedication">For {song.dedication}</p>
+          : (
+            <label className={`dedication${song.dedication ? '' : ' dedication-empty'}`}>
+              For{' '}
+              <input
+                value={song.dedication}
+                maxLength={MAX_DEDICATION}
+                placeholder="someone’s name"
+                autoComplete="off"
+                onChange={e => update({ ...song, dedication: e.target.value })}
+              />
+            </label>
+          )}
 
-        {/* Pronoun selectors */}
-        <section className="space-y-3">
-          <h2 className="text-xs uppercase tracking-widest text-stone-400">Who's who</h2>
-          <PronounSelector
-            label="Person A"
-            value={personA}
-            onChange={setPersonA}
-          />
-          <PronounSelector
-            label="Person B"
-            value={personB}
-            onChange={handlePersonBChange}
-          />
-        </section>
+        <LyricDisplay
+          slots={song.slots}
+          pronounA={PRONOUNS[song.personA]}
+          pronounB={PRONOUNS[song.personB]}
+          editingSlot={editing?.slotId ?? null}
+          kept={new Set(song.kept)}
+          onEdit={reading ? undefined : (slotId, anchor) => setEditing({ slotId, anchor })}
+          chordView={chordView}
+          a1ChordMap={A1_CHORD_MAP}
+          a2ChordMap={A2_CHORD_MAP}
+          a3ChordMap={A3_CHORD_MAP}
+          bChordMap={B_CHORD_MAP}
+        />
 
-        {/* Chord diagrams */}
-        <section>
-          <h2 className="text-xs uppercase tracking-widest text-stone-400 mb-4">Chords</h2>
-          <div className="flex flex-wrap gap-4">
+        {chordView === 'names' && (
+          <section className="shapes" aria-label="Chord shapes">
             {[...BOSSA_CHORDS, ...B_CHORDS].map((chord, i) => (
-              <ChordDiagram key={`${chord.name}-${i}`} voicing={chord} width={80} />
+              <ChordDiagram key={`${chord.name}-${i}`} voicing={chord} width={76} />
             ))}
-          </div>
-        </section>
+          </section>
+        )}
 
-        {/* Lyric display */}
-        <section>
-          <h2 className="text-xs uppercase tracking-widest text-stone-400 mb-6">
-            Your song — tap any word to change it
-          </h2>
-          <LyricDisplay
-            slots={slots}
-            pronounA={PRONOUNS[personA]}
-            pronounB={PRONOUNS[personB]}
-            onChange={handleSlotChange}
-            a1ChordMap={A1_CHORD_MAP}
-            a2ChordMap={A2_CHORD_MAP}
-            a3ChordMap={A3_CHORD_MAP}
-            bChordMap={B_CHORD_MAP}
+        {editing && !reading && (
+          <WordPicker
+            key={editing.slotId}
+            slotId={editing.slotId}
+            anchor={editing.anchor}
+            song={song}
+            onChange={(slotId, value) => update(setWord(song, slotId, value))}
+            onKeep={(slotId, keep) => update({
+              ...song,
+              kept: keep ? [...song.kept, slotId] : song.kept.filter(id => id !== slotId),
+            })}
+            onClose={closePicker}
           />
-        </section>
-
+        )}
       </main>
-    </div>
+    </>
   )
 }

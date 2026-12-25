@@ -10,10 +10,25 @@
 
 ---
 
+## Experience
+
+The product is a gift: a song sheet about two particular people that someone can play.
+
+1. **Cast** — who walks by, who watches, and an optional dedication.
+2. **Write** — the finished song is on screen from the start. Red words can be changed:
+   pick from the list or type your own. Syllable advice never blocks.
+   Shuffle leaves chosen words alone and can be undone.
+3. **Give** — print one page, or copy a link that opens as a finished song with
+   "Make your own version" as the way in for the next person.
+
+Word rules live in `src/lib/song.ts`. Red always means "you can change this".
+
+---
+
 ## Generation modes
 
 1. **Mad libs (default)** — multiple choice dropdowns per slot, curated word pools
-2. **Free entry** — user types their own words per slot, validated against stress/syllable constraints
+2. **Free entry** — user types their own words per slot, with a syllable hint against the slot's range
 
 ---
 
@@ -63,7 +78,7 @@ All pronoun references in template are derived from selection at generation time
 ## Word pools (per slot type)
 
 Each slot type has a curated pool. Mad libs mode presents ~4 choices drawn from the pool.
-Free entry mode validates input against syllable/stress constraints.
+Typed words get a syllable hint; they are never rejected.
 
 Pools to build:
 - `ADJ` — physical & personality descriptors, 1–2 syl

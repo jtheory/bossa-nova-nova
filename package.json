@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "bun test"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.2.1",
@@ -18,6 +19,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@fontsource-variable/jost": "^5.3.1",
     "@vitejs/plugin-react": "^5.1.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
