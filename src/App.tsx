@@ -19,8 +19,8 @@ const PEOPLE: { value: PronounLabel; label: string }[] = [
   { value: 'they', label: 'They' },
 ]
 const CHORD_VIEWS: { value: ChordView; label: string }[] = [
-  { value: 'names', label: 'Names' },
   { value: 'shapes', label: 'Shapes' },
+  { value: 'names', label: 'Names' },
   { value: 'off', label: 'Off' },
 ]
 
@@ -43,7 +43,7 @@ function load(): { song: Song; reading: boolean } {
 export default function App() {
   const [{ song, reading }, setState] = useState(load)
   const [previous, setPrevious] = useState<Song | null>(null) // before the last shuffle
-  const [chordView, setChordView] = useState<ChordView>('names')
+  const [chordView, setChordView] = useState<ChordView>('shapes')
   const [editing, setEditing] = useState<{ slotId: string; anchor: HTMLElement } | null>(null)
   const [copied, setCopied] = useState(false)
   const title = songTitle(song)

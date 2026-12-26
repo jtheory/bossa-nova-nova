@@ -68,8 +68,9 @@ button, input[type="checkbox"], .keep { cursor: pointer; }
 .token-blank:last-child { padding-right: 0; min-width: 4rem; }
 
 /* svguitar pads its grid by about 18px at this size; pull it back over the word */
-.lyrics-shapes .token { padding-top: 110px; }
-.lyrics-shapes .chord { top: auto; bottom: 2.1rem; left: -18px; width: 90px; }
+.lyrics-shapes .line { margin-bottom: .75rem; }
+.lyrics-shapes .token { padding-top: 100px; }
+.lyrics-shapes .chord { top: auto; bottom: 2.25rem; line-height: 0; left: -18px; width: 90px; }
 .lyrics-shapes .token-blank { margin-left: 3.5rem; padding-right: 0; min-width: 72px; }
 .lyrics-shapes .token-blank + .token-blank { margin-left: 1rem; }
 
@@ -103,7 +104,8 @@ button, input[type="checkbox"], .keep { cursor: pointer; }
 @media (max-width: 639px) {
   .actions { margin-left: 0; }
   .lyrics { font-size: 1.25rem; }
-  .lyrics-shapes .token { min-width: 72px; } /* keep the last shape on screen */
+  /* Shapes are wider than short words: keep those near the edge on screen */
+  .lyrics-shapes .line { padding-right: 2rem; }
   .picker {
     position: fixed; inset: auto 0 0; width: auto; max-height: 46dvh; overflow-y: auto;
     border-width: 2px 0 0; padding-bottom: max(1rem, env(safe-area-inset-bottom));
@@ -128,5 +130,13 @@ button, input[type="checkbox"], .keep { cursor: pointer; }
   .line { margin: 0; break-inside: avoid; }
   .lyrics-names .token { padding-top: 16px; }
   .lyrics-names .chord { font-size: 10pt; line-height: 1.1rem; }
+  .verse-name { break-after: avoid; }
+  /* Sized so the whole song fits two Letter or A4 pages */
+  .lyrics-shapes { padding-left: 8px; line-height: 1.25; } /* room for dots on the low E string */
+  .lyrics-shapes .line { margin-bottom: 3px; }
+  .lyrics-shapes .verse:nth-child(3) { break-before: page; } /* turn the page at the bridge */
+  .lyrics-shapes .token { padding-top: 77px; }
+  .lyrics-shapes .chord { bottom: 24px; left: -15px; width: 74px; }
+  .lyrics-shapes .chord svg { width: 74px !important; } /* over svguitar's inline size */
   .shapes { grid-template-columns: repeat(8, 1fr); gap: 0; margin-top: .75rem; break-inside: avoid; }
 }

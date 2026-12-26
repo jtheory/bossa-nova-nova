@@ -4,7 +4,10 @@ A web app that generates custom lyrics and a printable chord chart in the style
 of a classic bossa nova standard — swapping genders, physical descriptions,
 personalities, and pronouns for two people: the one being observed, and the one watching.
 
-Inspired by the bossa nova tradition. Not affiliated with or derived from any copyrighted work.
+An affectionate riff on "The Girl from Ipanema" ("Garota de Ipanema"): music by Antônio Carlos Jobim,
+Portuguese lyrics by Vinicius de Moraes, English lyrics by Norman Gimbel. The original has one man
+watching one girl; this lets anyone be either person. The song and its lyrics belong to their
+rightsholders. This is a personal, non-commercial project, not affiliated with or endorsed by them.
 
 ## Alternate names considered
 - nova-bossa
@@ -19,11 +22,12 @@ User describes two people:
 - **Person B** — the one watching (observes sadly, would give their heart)
 
 The app generates new lyrics following an AABA structure and bossa nova meter,
-with a printable chord chart for guitar. Users can save, rate, and publish to a public gallery.
+with a printable chord chart for guitar. Users can print it or share it by link. Saving, rating and some form of gallery are ideas still being
+considered; anything public would need an answer to moderation first.
 
 ## Status
 Working, with no backend: cast the two people, change or type any word, shuffle,
-print a one-page chord sheet, or copy a link. The song is stored in the link itself.
+print the song with its chord shapes, or copy a link. The song is stored in the link itself.
 Not built: accounts, saving to a server, ratings, public gallery.
 
 ```sh

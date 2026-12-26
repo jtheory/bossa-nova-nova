@@ -61,10 +61,10 @@ export function ChordDiagram({ voicing, width = 160 }: ChordDiagramProps) {
         frets: fretCount,
         style: ChordStyle.normal,
         color: '#1c1917',
-        fretLabelFontSize: 38,
+        fretLabelFontSize: 42,
         titleFontSize: 46,
-        fingerSize: 0.65,
-        fingerTextSize: 24,
+        fingerSize: 0.95,
+        fingerTextSize: 34,
       })
       .draw()
 
@@ -76,6 +76,10 @@ export function ChordDiagram({ voicing, width = 160 }: ChordDiagramProps) {
       if (!svg.getAttribute('viewBox')) {
         svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
       }
+      // Trim svguitar's empty space above and below, so shapes sit close to the lyric
+      const [x, , boxWidth] = svg.getAttribute('viewBox')!.split(' ')
+      const { y, height } = svg.getBBox()
+      svg.setAttribute('viewBox', `${x} ${y - 4} ${boxWidth} ${height + 8}`)
       svg.setAttribute('width', String(width))
       svg.removeAttribute('height')
       svg.style.width = `${width}px`

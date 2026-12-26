@@ -18,7 +18,7 @@ The product is a gift: a song sheet about two particular people that someone can
 2. **Write** — the finished song is on screen from the start. Red words can be changed:
    pick from the list or type your own. Syllable advice never blocks.
    Shuffle leaves chosen words alone and can be undone.
-3. **Give** — print one page, or copy a link that opens as a finished song with
+3. **Give** — print it (two pages with chord shapes, one with chord names), or copy a link that opens as a finished song with
    "Make your own version" as the way in for the next person.
 
 Word rules live in `src/lib/song.ts`. Red always means "you can change this".
@@ -101,7 +101,9 @@ generations   (id, user_id, slots_json, lyrics_text, created_at)
 ratings       (generation_id, user_id, stars)
 ```
 
-Gallery: public view, no auth required to browse, sortable by rating.
+Gallery: still being thought through. The first idea was a public view, no auth required to browse,
+sortable by rating. Open question: no unmoderated posts from strangers, and no appetite for
+ongoing moderation work.
 
 ---
 
