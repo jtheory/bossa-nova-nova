@@ -21,6 +21,9 @@ The product is a gift: a song sheet about two particular people that someone can
 3. **Give** — print it (two pages with chord shapes, one with chord names), or copy a link that opens as a finished song with
    "Make your own version" as the way in for the next person.
 
+The printout (A4 or Letter) is the main output: people play from paper. Phones should work well
+for writing and sharing, but playing from one is not a design target.
+
 Word rules live in `src/lib/song.ts`. Red always means "you can change this".
 
 ---

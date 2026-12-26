@@ -171,8 +171,8 @@ export const A2_CHORD_MAP: ChordMap = {
   'A-L3': [
     { anchor: { type: 'fixed', text: 'when' },         chord: Ab13sus4 },
     { anchor: { type: 'fixed', text: 'one' },          chord: Ab13 },
+    // No D⁶⁄₉ turnaround here: D♭ holds going into the bridge
     { anchor: { type: 'slot',  slotId: 'A-L3-excl' }, chord: Db69Ab },
-    { anchor: { type: 'interlude' },                    chord: D69A },
   ],
 }
 
@@ -225,7 +225,7 @@ export const B_CHORD_MAP: ChordMap = {
   ],
   // "[A-nom] looks straight ahead, not at [B-nom]"
   'B-L5': [
-    { anchor: { type: 'fixed',         text: 'looks' },         chord: Ab7 },
-    { anchor: { type: 'pronoun-B-nom' },                         chord: Ebm7 },
+    { anchor: { type: 'fixed',         text: 'looks' },         chord: Ebm7 },
+    { anchor: { type: 'pronoun-B-nom' },                         chord: Ab7 },
   ],
 }
