@@ -12,10 +12,10 @@ export type WordPool = Record<SlotType, Word[]>
 // ── ADJ ───────────────────────────────────────────────────────────────────
 // Physical & personality descriptors, 1–2 syllables
 // 1-syllable words include trailing " and" so the meter works either way:
-//   [tall and] [short and] [kind of dreamy]
+//   [bold and] [short and] [kind of dreamy]
 //   [tender]   [vibrant]   [kind of dreamy]
+// Left out on purpose: tall, tan, young, lovely (the original song's opening).
 const ADJ: Word[] = [
-  { word: 'tall and',   syllables: 1, stressPosition: 'any' },
   { word: 'short and',  syllables: 1, stressPosition: 'any' },
   { word: 'bright and', syllables: 1, stressPosition: 'any' },
   { word: 'bold and',   syllables: 1, stressPosition: 'any' },
@@ -32,7 +32,6 @@ const ADJ: Word[] = [
   { word: 'free and',   syllables: 1, stressPosition: 'any' },
   { word: 'gentle',     syllables: 2, stressPosition: 'first' },
   { word: 'golden',     syllables: 2, stressPosition: 'first' },
-  { word: 'lovely',     syllables: 2, stressPosition: 'first' },
   { word: 'graceful',   syllables: 2, stressPosition: 'first' },
   { word: 'vibrant',    syllables: 2, stressPosition: 'first' },
   { word: 'tender',     syllables: 2, stressPosition: 'first' },

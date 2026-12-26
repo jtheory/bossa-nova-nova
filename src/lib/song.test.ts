@@ -43,13 +43,13 @@ describe('rhymes', () => {
 })
 
 test('shuffle keeps chosen words, rhymes, and avoids clashes', () => {
-  const base = setWord(setWord(DEFAULT_SONG, 'A-L1-adj1', 'tall and'), 'B-L3-adv', 'gladly')
+  const base = setWord(setWord(DEFAULT_SONG, 'A-L1-adj1', 'warm and'), 'B-L3-adv', 'gladly')
   for (let i = 0; i < 500; i++) {
     const { slots } = shuffle(base)
-    expect(slots['A-L1-adj1']).toBe('tall and')
+    expect(slots['A-L1-adj1']).toBe('warm and')
     expect(slots['B-L3-adv']).toBe('gladly')
     expect(slots['B-L1-adv']).toBe('sadly')
-    expect(slots['A-L1-adj2']).not.toBe('short and')
+    expect(slots['A-L1-adj2']).not.toBe('cool and')
     expect(slots['A-L2-noun']).not.toBe('boy')
     expect(Object.values(slots).every(Boolean)).toBe(true)
   }
@@ -79,4 +79,10 @@ describe('links', () => {
     expect(song.kept).toEqual([])
     expect(song.slots['A-L2-place']!.length).toBe(40)
   })
+})
+
+test("the original song's opening adjectives are not offered", () => {
+  for (const id of ['A-L1-adj1', 'A-L1-adj2']) {
+    for (const w of ['tall and', 'tan and', 'young and', 'lovely']) expect(words(id)).not.toContain(w)
+  }
 })
